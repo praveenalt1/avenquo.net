@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://avenquo.net/sitemap.xml
