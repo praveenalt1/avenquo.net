@@ -68,7 +68,7 @@ export default function Pricing() {
                   />
                 )}
                 <span className="relative z-10">
-                  {i === 'yearly' ? 'Annual (Save 20%)' : 'Monthly'}
+                  {i === 'yearly' ? 'Annual' : 'Monthly'}
                 </span>
               </button>
             ))}
@@ -102,9 +102,6 @@ export default function Pricing() {
 
                 <div className="flex items-center justify-between">
                   <h3 className="text-2xl font-black text-white">{p.name}</h3>
-                  <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-0.5 text-[11px] font-mono text-cyan-200">
-                    SaaS Tier
-                  </span>
                 </div>
 
                 <p className="mt-2 text-xs leading-relaxed text-slate-300">{p.blurb}</p>
@@ -157,19 +154,20 @@ export default function Pricing() {
                 </div>
 
                 <div className="mt-8">
-                  <motion.button
+                  <motion.a
+                    href={(yearly ? p.stripeYearlyUrl : p.stripeUrl) || p.stripeUrl || site.stripeCheckoutUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     whileTap={{ scale: 0.98 }}
                     whileHover={{ scale: 1.02 }}
-                    className={`w-full py-3.5 rounded-full text-xs font-bold transition-all ${
+                    className={`block w-full py-3.5 rounded-full text-center text-xs font-bold transition-all ${
                       p.recommended
                         ? 'bg-gradient-to-r from-violet-600 to-cyan-400 text-white shadow-[0_0_20px_rgba(139,92,246,0.45)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)]'
                         : 'border border-white/20 bg-white/10 text-white hover:bg-white/20 hover:border-cyan-300/40'
                     }`}
-                    disabled={!!busy}
-                    onClick={() => go(p, 'stripe')}
                   >
-                    {busy === `${p.id}-stripe` ? 'Connecting Checkout…' : 'Subscribe via Card'}
-                  </motion.button>
+                    Subscribe via Card
+                  </motion.a>
                 </div>
               </motion.article>
             );

@@ -27,46 +27,42 @@ export function ContactSection({ heading = true }: { heading?: boolean }) {
           </SectionHead>
         )}
         <div className="mt-8 grid gap-6 lg:gap-8 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-5 flex flex-col gap-5">
-            {offices.map((o, idx) => (
-              <motion.address
-                key={o.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                whileHover={{ y: -4 }}
-                className="not-italic flex-1 flex flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.06] p-5 sm:p-6 shadow-xl backdrop-blur-2xl transition-all duration-300 hover:border-cyan-400/50 hover:bg-white/[0.09] hover:shadow-[0_0_30px_rgba(56,189,248,0.18)]"
-              >
-                <div>
-                  <h3 className="text-base sm:text-lg font-bold text-white">{o.country} Office</h3>
-                  <p className="mt-1 text-xs text-slate-300 font-medium">{o.company}</p>
-                  <div className="mt-3 text-xs sm:text-sm text-slate-200 leading-relaxed space-y-0.5">
-                    {o.lines.map((l) => <span key={l} className="block">{l}</span>)}
-                  </div>
-                </div>
-                <p className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs sm:text-sm">
-                  <span className="text-xs text-slate-400">Direct Phone</span>
-                  <a className="font-mono font-bold text-cyan-300 hover:underline" href={`tel:${o.phone.replace(/\s/g, '')}`}>{o.phone}</a>
-                </p>
-              </motion.address>
-            ))}
-
+          <div className="lg:col-span-5 flex">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              whileHover={{ y: -4 }}
-              className="rounded-2xl border border-white/15 bg-white/[0.06] p-5 sm:p-6 shadow-xl backdrop-blur-2xl transition-all duration-300 hover:border-cyan-400/50 hover:bg-white/[0.09] hover:shadow-[0_0_30px_rgba(56,189,248,0.18)]"
+              transition={{ duration: 0.5 }}
+              className="flex-1 flex flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.06] p-6 sm:p-8 shadow-xl backdrop-blur-2xl transition-all duration-300 hover:border-cyan-400/50 hover:bg-white/[0.09] hover:shadow-[0_0_30px_rgba(56,189,248,0.18)]"
             >
-              <h3 className="text-base sm:text-lg font-bold text-white">Direct Email &amp; Web Inquiries</h3>
-              <p className="mt-1 text-xs text-slate-300">Official Communications Channel</p>
-              <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3 text-xs sm:text-sm">
-                <span className="text-xs text-slate-400">E-mail</span>
-                <a className="font-mono font-bold text-cyan-300 hover:underline" href={`mailto:${site.email || 'contact@avenquo.net'}`}>
-                  {site.email || 'contact@avenquo.net'}
-                </a>
+              <div className="space-y-6">
+                {offices.map((o, idx) => (
+                  <address
+                    key={o.id}
+                    className={`not-italic ${idx > 0 ? 'border-t border-white/10 pt-6' : ''}`}
+                  >
+                    <h3 className="text-base sm:text-lg font-bold text-white">{o.country} Office</h3>
+                    <p className="mt-1 text-xs text-slate-300 font-medium">{o.company}</p>
+                    <div className="mt-3 text-xs sm:text-sm text-slate-200 leading-relaxed space-y-0.5">
+                      {o.lines.map((l) => <span key={l} className="block">{l}</span>)}
+                    </div>
+                    <p className="mt-3 flex items-center justify-between text-xs sm:text-sm">
+                      <span className="text-xs text-slate-400">Direct Phone</span>
+                      <a className="font-mono font-bold text-cyan-300 hover:underline" href={`tel:${o.phone.replace(/\s/g, '')}`}>{o.phone}</a>
+                    </p>
+                  </address>
+                ))}
+              </div>
+
+              <div className="mt-6 border-t border-white/10 pt-6">
+                <h3 className="text-base sm:text-lg font-bold text-white">Direct Email &amp; Web Inquiries</h3>
+                <p className="mt-1 text-xs text-slate-300">Official Communications Channel</p>
+                <div className="mt-3 flex items-center justify-between text-xs sm:text-sm">
+                  <span className="text-xs text-slate-400">E-mail</span>
+                  <a className="font-mono font-bold text-cyan-300 hover:underline" href={`mailto:${site.email || 'contact@avenquo.net'}`}>
+                    {site.email || 'contact@avenquo.net'}
+                  </a>
+                </div>
               </div>
             </motion.div>
           </div>
@@ -184,13 +180,6 @@ export function Maps() {
 
           {/* Master Card Header */}
           <div className="relative z-10 mb-8 border-b border-white/10 pb-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3.5 py-1 text-xs font-semibold text-cyan-200 mb-3 backdrop-blur-md">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
-              </span>
-              <span>Global Facilities &amp; Navigation Network</span>
-            </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
               Physical Office &amp; Engineering Hubs
             </h2>

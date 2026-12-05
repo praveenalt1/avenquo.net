@@ -100,8 +100,8 @@ export default function Header() {
           }`}
         >
           {/* Logo on Left */}
-          <Link to="/" aria-label="Avenquo Home" className="shrink-0 scale-90 sm:scale-100 origin-left" onClick={() => handleNavClick('')}>
-            <Logo className="!h-7 sm:!h-8" />
+          <Link to="/" aria-label="Avenquo Home" className="shrink-0 origin-left" onClick={() => handleNavClick('')}>
+            <Logo className="!h-9 sm:!h-11" />
           </Link>
 
           {/* Centered Navigation Pill with Active Indicator */}

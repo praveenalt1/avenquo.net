@@ -50,17 +50,6 @@ export default function Hero() {
         <div className="grid items-center gap-10 lg:grid-cols-12">
           {/* LEFT COLUMN: Main Typography & Actions */}
           <div className="lg:col-span-7 text-left">
-            {/* Top Pill Badge matching reference */}
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 rounded-full border border-cyan-400/40 bg-[#0E224A]/70 px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold text-cyan-200 shadow-[0_0_20px_rgba(56,189,248,0.25)] backdrop-blur-xl mb-6 max-w-full"
-            >
-              <span className="text-cyan-300">★</span>
-              <span className="tracking-wide">Next Generation AI Engineering Platform</span>
-            </motion.div>
-
             {/* Giant Headline: Line 1 White, Line 2 Cyan-to-Sky gradient */}
             <motion.h1
               id="hero-title"

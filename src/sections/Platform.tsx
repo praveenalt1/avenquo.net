@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SectionHead } from '../components/Reveal';
 import { site } from '../config/site';
@@ -100,6 +100,15 @@ export default function Platform() {
   const [disciplineFilter, setDisciplineFilter] = useState<string>('All');
   const [notificationCount, setNotificationCount] = useState<number>(3);
   const [showNotificationPopup, setShowNotificationPopup] = useState<boolean>(false);
+
+  useEffect(() => {
+    const onTabSelect = (e: Event) => {
+      const tab = (e as CustomEvent<'dashboard' | 'projects' | 'assets' | 'scenarios' | 'revisions'>).detail;
+      if (tab) setActiveNav(tab);
+    };
+    window.addEventListener('avenquo:platform-tab', onTabSelect);
+    return () => window.removeEventListener('avenquo:platform-tab', onTabSelect);
+  }, []);
 
   // Filter projects based on search & discipline
   const filteredProjects = initialProjects.filter((p) => {

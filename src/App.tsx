@@ -14,8 +14,30 @@ import { CheckoutSuccess, CheckoutCancel, NotFound } from './pages/Misc';
 function ScrollManager() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    if (hash) { setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }), 60); }
-    else window.scrollTo({ top: 0 });
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const id = hash.slice(1);
+    let cancelled = false;
+    let attempts = 0;
+
+    const tryScroll = () => {
+      if (cancelled) return;
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      } else if (attempts < 20) {
+        attempts += 1;
+        setTimeout(tryScroll, 40);
+      }
+    };
+
+    setTimeout(tryScroll, 40);
+    return () => {
+      cancelled = true;
+    };
   }, [pathname, hash]);
   return null;
 }

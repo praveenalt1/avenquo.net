@@ -12,11 +12,7 @@ export default function AboutSection() {
 
       <div className="container-x relative z-10">
         <Reveal className="mb-12 max-w-4xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-400/15 border border-cyan-400/30 px-3.5 py-1 text-xs font-semibold text-cyan-200 uppercase tracking-wider font-mono shadow-[0_0_15px_rgba(56,189,248,0.2)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-ping" />
-            Company Overview
-          </span>
-          <h2 id="about-head" className="mt-4 text-3xl font-extrabold sm:text-5xl text-white">
+          <h2 id="about-head" className="text-3xl font-extrabold sm:text-5xl text-white">
             About Avenquo
           </h2>
           <div className="mt-6 space-y-4 text-base sm:text-lg leading-relaxed text-slate-300">
