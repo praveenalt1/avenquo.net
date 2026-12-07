@@ -8,6 +8,7 @@ import AmbientMesh from './components/AmbientMesh';
 import Home from './pages/Home';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import Product from './pages/Product';
 import { Privacy, Terms, Cookies } from './pages/Legal';
 import { CheckoutSuccess, CheckoutCancel, NotFound } from './pages/Misc';
 
@@ -54,6 +55,7 @@ export default function App() {
         <motion.main id="main" key={location.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
           <Routes location={location}>
             <Route path="/" element={<Home />} />
+            <Route path="/product" element={<Product />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />

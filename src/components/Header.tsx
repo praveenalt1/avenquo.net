@@ -138,8 +138,7 @@ export default function Header() {
           {/* Right Action: Gradient CTA Pill */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <Link
-              to="/#contact"
-              onClick={() => handleNavClick('contact')}
+              to="/product"
               className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-violet-600 via-indigo-500 to-cyan-400 px-3 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold text-white shadow-[0_0_22px_rgba(139,92,246,0.45)] transition-all hover:shadow-[0_0_32px_rgba(6,182,212,0.65)] hover:-translate-y-0.5 whitespace-nowrap"
             >
               <span>Avenquo Forge X.1</span>
@@ -190,8 +189,7 @@ export default function Header() {
               </ul>
               <div className="mt-5 border-t border-white/15 pt-4">
                 <Link
-                  to="/#contact"
-                  onClick={() => handleNavClick('contact')}
+                  to="/product"
                   className="btn-gradient w-full text-center block py-3 rounded-full text-sm font-bold text-white bg-gradient-to-r from-violet-600 via-indigo-500 to-cyan-400"
                 >
                   Avenquo Forge X.1
