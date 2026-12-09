@@ -145,6 +145,24 @@ const roadmap = [
   },
 ];
 
+const technologyFoundation = [
+  {
+    index: '01 / PHYSICS-INFORMED MODELING',
+    name: 'NVIDIA PhysicsNeMo SDK',
+    description: 'Physics-informed machine learning and surrogate-modeling workflows across engineering domains, including CFD and structural or crash analysis. Relevant to Avenquo’s simulation scenario history, parameter tracking, and future surrogate-modeling research.',
+  },
+  {
+    index: '02 / 3D AND CAE INTEROPERABILITY',
+    name: 'NVIDIA OpenUSD Exchange SDK & Omniverse Kit / Kit-CAE',
+    description: 'OpenUSD asset and scene exchange with 3D and CAE pipeline tooling. Relevant to organizing CAD and model references and exploring future OpenUSD interoperability concepts.',
+  },
+  {
+    index: '03 / GPU COMPUTING AND VISUALIZATION',
+    name: 'NVIDIA cuDSS (CUDA-X Direct Sparse Solver) & RTX',
+    description: 'GPU-accelerated direct sparse linear solving for engineering simulation workloads, alongside real-time ray-traced visualization concepts. Presented for technical awareness only.',
+  },
+];
+
 export default function Product() {
   const [activeView, setActiveView] = useState<WorkspaceView>('projects');
   const activeContent = workspaceContent[activeView];
@@ -358,27 +376,17 @@ export default function Product() {
           <div className="product-section-heading">
             <span className="product-eyebrow">TECHNOLOGY FOUNDATION · SHOWCASE ONLY</span>
             <h2 id="nvidia-title">A view toward advanced engineering ecosystems.</h2>
-            <p>These technologies are areas of interest for future exploration, not active integrations or included product capabilities.</p>
+            <p>These NVIDIA SDKs and technologies are presented strictly for technical positioning and awareness in Avenquo’s engineering design and simulation management domain. They are proposed concepts—not implemented, integrated, or deployed as live solver engines or external integrations in the PHP/Laravel web application.</p>
           </div>
           <div className="product-nvidia-grid">
-            <article className="product-nvidia-card">
-              <span className="product-proposed">Proposed</span>
-              <span className="product-nvidia-index">01 / 3D WORKFLOWS</span>
-              <h3>Omniverse &amp; OpenUSD</h3>
-              <p>Potential foundation for interoperable 3D workflows and structured scene-description exchange.</p>
-            </article>
-            <article className="product-nvidia-card">
-              <span className="product-proposed">Proposed</span>
-              <span className="product-nvidia-index">02 / PHYSICS-INFORMED MODELING</span>
-              <h3>Isaac Sim &amp; PhysicsNeMo</h3>
-              <p>Technologies to study for future robotics simulation and physics-informed modeling workflows.</p>
-            </article>
-            <article className="product-nvidia-card">
-              <span className="product-proposed">Proposed</span>
-              <span className="product-nvidia-index">03 / GPU COMPUTING</span>
-              <h3>CUDA-X &amp; RTX</h3>
-              <p>Technology areas relevant to GPU computing and visualization; no Avenquo solver or rendering integration is implied.</p>
-            </article>
+            {technologyFoundation.map((technology) => (
+              <article className="product-nvidia-card" key={technology.name}>
+                <span className="product-proposed">Proposed</span>
+                <span className="product-nvidia-index">{technology.index}</span>
+                <h3>{technology.name}</h3>
+                <p>{technology.description}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
