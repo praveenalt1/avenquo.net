@@ -84,7 +84,7 @@ export default function Hero() {
               className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 w-full sm:w-auto"
             >
               <Link
-                to="/#platform"
+                to="/product"
                 className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-violet-600 px-7 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-white shadow-[0_0_30px_rgba(56,189,248,0.5)] hover:shadow-[0_0_45px_rgba(56,189,248,0.7)] hover:-translate-y-0.5 transition-all text-center"
               >
                 <span>Avenquo Forge X.1</span>
